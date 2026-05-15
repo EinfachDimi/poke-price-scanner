@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const GRADE_COLORS = {
   "PSA 10": "#FFD700",
@@ -31,7 +31,7 @@ function LoadingDots() {
 
 function GradeBar({ grade, price, color, delay }) {
   const [visible, setVisible] = useState(false);
-  useState(() => { setTimeout(() => setVisible(true), delay); });
+  useEffect(() => { setTimeout(() => setVisible(true), delay); }, [delay]);
 
   return (
     <div style={{
